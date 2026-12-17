@@ -1,0 +1,39 @@
+﻿baris_excel,no_asli,kecamatan,kelurahan_tabel,kelurahan_koordinat,nama,koordinat,status,tindakan,catatan
+2,1,Kembangan,Meruya Utara,Meruya Utara,RSUD Kembangan,"-6.194436476143786, 106.73627282023648",Lengkap,Dipakai sebagai RS-01,
+3,2,Kembangan,Kembangan Selatan,Kembangan Selatan,RS Pondok Indah – Puri Indah,"-6.1859646727247615, 106.73539477981208",Lengkap,Dipakai sebagai RS-02,
+4,,Kembangan,Meruya Utara,Meruya Utara,Altius Hospital Puri,"-6.192233395308442, 106.75616320883321",Lengkap,Dipakai sebagai RS-03,
+5,,Kembangan,Kembangan Selatan,Kembangan Selatan,Eka Hospital Puri Kembangan,"-6.190635940882081, 106.74073830677395",Lengkap,Dipakai sebagai RS-04,
+6,3,Kebon Jeruk,Kebon Jeruk,Kebon Jeruk,Siloam Hospitals Kebon Jeruk,"-6.190665405957151, 106.76363056441816",Lengkap,Dipakai sebagai RS-05,
+7,6,Kebon Jeruk,Kedoya Utara,Kedoya Utara,RS EMC Grha Kedoya,"-6.1680437653333815, 106.7650648625638",Lengkap,Dipakai sebagai RS-06,
+8,4,Kebon Jeruk,Duri Kepa,Duri Kepa,RS Ukrida,"-6.185159836188133, 106.7810080797635",Lengkap,Dipakai sebagai RS-07,
+9,,Kebon Jeruk,Sukabumi Selatan,Sukabumi Selatan,Eka Hospital Permata Hijau,"-6.21809071657056, 106.77794333835706",Lengkap,Dipakai sebagai RS-08,
+10,5,Kebon Jeruk,Kelapa Dua,Kelapa Dua,RS Anggrek Mas,"-6.202901243646548, 106.77269875092716",Lengkap,Dipakai sebagai RS-09,
+11,,Kebon Jeruk,Kedoya Selatan,Kedoya Selatan,Rumah Sakit Mata JEC @ Kedoya,"-6.18931937631659, 106.76157127790914",Lengkap,Dipakai sebagai RS-10,
+12,,Kebon Jeruk,Kedoya Selatan,Kedoya Selatan,RS CENDANA,"-6.187552323241706, 106.76144512856668",Lengkap,Dipakai sebagai RS-11,
+13,21,Palmerah,Slipi,Kota Bambu Utara,RSAB Harapan Kita,"-6.184676816483679, 106.79783903159012",Lengkap,Dipakai sebagai RS-12,"Kelurahan dikoreksi dari ""Slipi"" (tabel asli) menjadi ""Kota Bambu Utara"" sesuai posisi koordinat."
+14,20,Palmerah,Slipi,Kota Bambu Utara,RS Jantung dan Pembuluh Darah Harapan Kita,"-6.1854549707527795, 106.79820250859983",Lengkap,Dipakai sebagai RS-13,"Kelurahan dikoreksi dari ""Slipi"" (tabel asli) menjadi ""Kota Bambu Utara"" sesuai posisi koordinat."
+15,22,Palmerah,Kota Bambu Selatan,Kota Bambu Selatan,RS Kanker Dharmais,"-6.186583373936501, 106.79806949512928",Lengkap,Dipakai sebagai RS-14,
+16,8,Palmerah,Slipi,Slipi,IHC Rumah Sakit PELNI,"-6.192531640292416, 106.80454746441819",Lengkap,Dipakai sebagai RS-15,
+17,7,Palmerah,Slipi,Slipi,Rumah Sakit Bhakti Mulia,"-6.199536678211041, 106.80042751840973",Lengkap,Dipakai sebagai RS-16,
+18,9,Palmerah,Palmerah,Palmerah,RS TNI Patria (Patria IKKT),"-6.197017377194392, 106.79253287794748",Lengkap,Dipakai sebagai RS-17,
+19,10,Grogol Petamburan,Tanjung Duren Utara,Tanjung Duren Utara,Rumah Sakit Royal Taruma,"-6.166324298602145, 106.78536153560228",Lengkap,Dipakai sebagai RS-18,
+20,11,Grogol Petamburan,Tomang,Tomang,Rumah Sakit Sumber Waras,"-6.1684751452731055, 106.7975559988389",Lengkap,Dipakai sebagai RS-19,
+21,,Grogol Petamburan,Tomang,Tomang,RS. Gigi & Mulut FKG Trisakti,"-6.166535031655283, 106.79690922213965",Lengkap,Dipakai sebagai RS-20,
+22,,Grogol Petamburan,Jelambar,Jelambar,RS Soeharto Heerdjan,"-6.162731063367407, 106.78886737979161",Lengkap,Dipakai sebagai RS-21,
+23,12,Taman Sari,Mangga Besar,Mangga Besar,RSUD Tamansari,"-6.143772062291002, 106.81928633558182",Lengkap,Dipakai sebagai RS-22,
+24,,Taman Sari,Taman Sari,Taman Sari,Rumah Sakit Manuela,"-6.150177655836277, 106.82592245280055",Lengkap,Dipakai sebagai RS-23,
+25,13,Cengkareng,Cengkareng Timur,Cengkareng Timur,RSUD Cengkareng,"-6.142784753671937, 106.73478516443834",Lengkap,Dipakai sebagai RS-24,
+26,14,Cengkareng,Cengkareng Timur,Cengkareng Timur,RS Cinta Kasih Tzu Chi Cengkareng,"-6.131719048573778, 106.7371406086421",Lengkap,Dipakai sebagai RS-25,
+27,16,Kalideres,Kalideres,Kalideres,RSUD Kalideres,"-6.145733419181824, 106.70833285281745",Lengkap,Dipakai sebagai RS-26,
+28,,Kalideres,Kalideres,Kalideres,Mitra Keluarga Kalideres,"-6.149275023760519, 106.70223147981983",Lengkap,Dipakai sebagai RS-27,
+29,17,Kalideres,Kalideres,Kalideres,Hermina Hospital Daan Mogot,"-6.152798461552637, 106.7123483797635",Lengkap,Dipakai sebagai RS-28,
+30,19,Kalideres,Kalideres,Kalideres,Radjak Hospital Cengkareng,"-6.158673229379561, 106.69643556441817",Perlu dicek,Dipakai sebagai RS-29,"Baris ganda di tabel asli (No 18 & 19, selisih ~14 m) digabung. Baris yang dibuang mencantumkan ☎ 1500-247 (sama dengan nomor Mitra Keluarga). Nama memuat ""Cengkareng"", tetapi koordinat berada di Kec. Kalideres."
+31,18,Kalideres,Kalideres,,Radjak Hospital Cengkareng,"-6.158566560222383, 106.69649993747096",Duplikat,"Dihapus (duplikat Radjak Hospital Cengkareng, digabung ke baris 30)",Selisih posisi ~14 m dari baris 30; telepon 1500-247 sama dengan Mitra Keluarga Kalideres
+32,,Kalideres,Pegadungan,Pegadungan,Ciputra Hospital CitraGarden City,"-6.123214185637208, 106.70498326441816",Lengkap,Dipakai sebagai RS-30,
+33,,,,,,,Kosong,Tidak dipakai (baris kosong),
+34,,,,,,,Kosong,Tidak dipakai (baris kosong),
+35,,,,,,Koordinat,Baris sisa,Tidak dipakai (judul kolom berulang),"Berisi teks ""Koordinat"" dan ""Info lain"""
+36,,,,,,"-6.16294, 106.78882",Baris sisa,Tidak dipakai (baris sisa di bawah tabel),"Koordinat -6.16294, 106.78882 dan info sama dengan RS Soeharto Heerdjan (baris 22), selisih ~24 m; tanpa nama"
+37,,,,,,–,Baris sisa,Tidak dipakai (baris sisa berisi tanda –),"Koordinat dan info hanya ""–"""
+38,,,,,,–,Baris sisa,Tidak dipakai (baris sisa berisi tanda –),"Koordinat dan info hanya ""–"""
+39,,,,,,–,Baris sisa,Tidak dipakai (baris sisa berisi tanda –),"Koordinat dan info hanya ""–"""

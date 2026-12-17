@@ -1,0 +1,209 @@
+/* =========================================================
+   WebGIS Aksesibilitas RS Jakarta Barat – tema formal
+   ========================================================= */
+:root{
+  --navy:#0b2545; --navy-2:#13315c; --gold:#e9c46a; --ink:#1b2430; --soft:#5d6b7b; --line:#e3e7ec;
+  --bg:#f4f6f9; --card:#fff; --accent:#134074; --accent-2:#e7eef7; --gov:#1c6ed4; --pvt:#8a3ffc; --warn:#e8590c;
+  --rail-w:78px; --panel-w:380px;
+  --font:"Segoe UI","Inter",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Cambria","Times New Roman",serif;
+  --shadow:0 2px 10px rgba(11,37,69,.14);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;font:14px/1.5 var(--font);color:var(--ink);background:var(--bg)}
+button,select,input{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+a{color:var(--accent)}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 18px;
+  background:linear-gradient(100deg,var(--navy) 0%,var(--navy-2) 70%,#1b4b7a 100%);color:#fff;z-index:1100;position:relative;border-bottom:3px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.emblem{flex:none;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.08);display:grid;place-items:center;border:1px solid rgba(233,196,106,.45)}
+.emblem svg{width:32px;height:32px}
+.titles{min-width:0}
+.kicker{margin:0;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.top h1{margin:1px 0 0;font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.2;letter-spacing:.2px}
+.icon-btn{flex:none;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:8px;background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+.icon-btn:hover{background:rgba(255,255,255,.2)}
+.icon-btn svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+.search{flex:0 1 340px;min-width:200px}
+.search input{width:100%;padding:10px 14px 10px 38px;border:1px solid rgba(255,255,255,.2);border-radius:999px;color:var(--ink);
+  background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235d6b7b' stroke-width='2.4' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-4-4'/></svg>") no-repeat 14px center}
+.search input:focus-visible,.btn:focus-visible,.rail button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #74c0fc;outline-offset:1px}
+
+/* identitas */
+.identity{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 18px;padding:6px 18px;background:#fbf6e6;border-bottom:1px solid #eadfba;font-size:12.5px;color:#4a3f1c;z-index:1050;position:relative}
+.identity b{color:#2b2410}
+.identity .dosen{color:#6b5d2e}
+
+/* ---------- layout ---------- */
+.wrap{flex:1;display:flex;min-height:0;position:relative}
+#map{flex:1;min-width:0;background:#e8edf2}
+.rail{width:var(--rail-w);flex:none;background:var(--navy);display:flex;flex-direction:column;gap:2px;padding:8px 6px;z-index:1010;overflow-y:auto}
+.rail button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#b8c7da;padding:9px 2px;border-radius:10px;cursor:pointer;font-size:10.5px;font-weight:600;line-height:1.15;text-align:center}
+.rail button svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rail button:hover{background:rgba(255,255,255,.08);color:#fff}
+.rail button.on{background:#fff;color:var(--navy);box-shadow:inset 3px 0 0 var(--gold)}
+.panel{width:var(--panel-w);flex:none;visibility:visible;transition:margin-left .25s,transform .25s,visibility .25s;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;position:relative;z-index:1000;transition:margin-left .25s;box-shadow:4px 0 14px rgba(11,37,69,.06)}
+body.panel-closed .panel{margin-left:calc(-1 * var(--panel-w))}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 10px 18px;border-bottom:1px solid var(--line)}
+.panel-head h2{margin:0;font-family:var(--serif);font-size:18px;color:var(--navy)}
+.close{width:32px;height:32px;border:0;border-radius:8px;background:none;font-size:24px;line-height:1;color:var(--soft);cursor:pointer}
+.close:hover{background:var(--bg)}
+.tab{display:none;overflow:auto;padding:14px 18px 28px;flex:1}
+.tab.on{display:block}
+.tab h2{font-size:14px;margin:18px 0 8px;color:var(--navy);text-transform:uppercase;letter-spacing:.6px}
+.tab h2:first-child{margin-top:2px}
+.tab h3{font-size:13px;margin:14px 0 4px;color:var(--accent)}
+.tab h4{margin:4px 0 6px;font-size:14px;color:var(--navy)}
+.small{font-size:12.5px}.muted{color:var(--soft)}
+.lead{margin-top:0}
+.about ul{padding-left:18px;margin:4px 0}.about li{margin:3px 0;font-size:13px}.about p{font-size:13px}
+.todo{background:#fff3bf;padding:0 3px;border-radius:3px}
+
+.abstract{border:1px solid var(--line);border-left:4px solid var(--gold);background:#fdfcf8;border-radius:10px;padding:12px 14px}
+.abstract h2{margin:0 0 6px!important}
+.abstract p{margin:6px 0;font-size:13px;text-align:justify}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.kpis.mini{margin:8px 0 10px}
+.kpi{background:linear-gradient(180deg,#fff,#f6f8fb);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.kpi b{display:block;font-size:18px;font-variant-numeric:tabular-nums;color:var(--navy)}
+.kpis.mini .kpi b{font-size:15px}
+.kpi span{font-size:11.5px;color:var(--soft)}
+
+/* form */
+.field{display:block;font-size:12.5px;font-weight:600;color:var(--soft);margin-bottom:8px}
+.field select,.field input{display:block;width:100%;margin-top:3px;padding:8px 10px;border:1px solid #cfd6df;border-radius:8px;background:#fff;color:var(--ink);font-weight:400}
+.field-row{display:flex;gap:8px}.field-row .op{flex:0 0 110px}.field-row .grow{flex:1}
+.btn{border:0;border-radius:8px;padding:9px 14px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--navy)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:var(--accent-2);color:var(--accent)}
+.btn.ghost:hover{background:#d6e4f3}
+.btn[aria-pressed="true"]{background:var(--warn)}
+.row-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+
+/* alat analisis */
+.tool{border:1px solid var(--line);border-radius:10px;margin:0 0 8px;background:#fff;overflow:hidden}
+.tool summary{list-style:none;cursor:pointer;padding:10px 12px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:9px}
+.tool summary::-webkit-details-marker{display:none}
+.tool summary small{font-weight:400;color:var(--soft);font-size:12px;margin-left:auto}
+.tool[open] summary{background:var(--accent-2);border-bottom:1px solid var(--line)}
+.tool > :not(summary){margin-left:12px;margin-right:12px}
+.tool > .btn{margin-bottom:12px}
+.tool > .field:first-of-type{margin-top:10px}
+.ti{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:var(--gold);font-size:12px}
+.an-out{margin-top:6px}
+.an-out:not(:empty){border-top:2px solid var(--gold);padding-top:10px}
+.res-list{margin:4px 0;padding-left:20px;font-size:13px}.res-list li{margin:2px 0}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:12px}
+
+/* grafik & tabel */
+.chart{margin:6px 0 12px}
+.bar-row{display:grid;grid-template-columns:118px 1fr 64px;align-items:center;gap:8px;font-size:12.5px;margin:5px 0;cursor:pointer}
+.bar-row:hover .bar-name{color:var(--accent);text-decoration:underline}
+.bar-track{background:#eef1f5;border-radius:4px;height:16px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;background:var(--accent);transition:width .3s}
+.bar-val{text-align:right;font-variant-numeric:tabular-nums}
+.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}
+.tbl{border-collapse:collapse;width:100%;font-size:12px}
+.tbl th,.tbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tbl th{background:var(--navy);color:#fff;position:sticky;top:0;font-weight:600}
+.tbl tbody tr:nth-child(even) td{background:#f8fafc}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr.tot td{font-weight:700;background:#fbf6e6!important}
+.tbl.click tbody tr{cursor:pointer}.tbl.click tbody tr:hover td{background:var(--accent-2)}
+.tbl tr.flag td{background:#fff4e6!important}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:6px 12px 8px}
+legend{font-weight:700;font-size:13px;padding:0 4px;color:var(--navy)}
+.checks label{display:flex;align-items:center;gap:7px;font-size:13px;padding:2px 0;cursor:pointer}
+.checks .cnt{margin-left:auto;color:var(--soft);font-size:12px;background:var(--bg);border-radius:10px;padding:0 7px}
+.near-out{margin:8px 0 4px;font-size:13px}
+.near-out ol{margin:4px 0;padding-left:20px}
+.badge{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;font-size:11px;font-weight:800;color:#fff;vertical-align:-3px}
+.b-cek{background:var(--warn)}.b-info{background:#868e96}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;flex:none}
+
+/* ---------- kontrol Leaflet ---------- */
+.leaflet-container{font-family:var(--font)}
+.leaflet-bar{border:0!important;box-shadow:var(--shadow)!important;border-radius:10px!important;overflow:hidden}
+.leaflet-bar a{color:var(--navy)!important}
+.tool-btn{display:flex!important;align-items:center;justify-content:center;width:36px!important;height:36px!important;background:#fff;color:var(--navy)!important}
+.tool-btn:hover{background:var(--accent-2)!important}
+.tool-btn.on{background:var(--warn)!important;color:#fff!important}
+.tool-btn svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.leaflet-touch .leaflet-bar a{width:36px;height:36px;line-height:36px}
+.leaflet-control-layers{border:0!important;border-radius:10px!important;box-shadow:var(--shadow)!important}
+.leaflet-control-layers-expanded{padding:10px 14px 10px 12px;max-height:46vh;overflow:auto;font-size:12.5px}
+.leaflet-control-layers-base::before{content:"PETA DASAR";display:block;font-weight:700;font-size:11px;letter-spacing:.8px;color:var(--navy);margin-bottom:3px}
+.leaflet-control-layers-overlays::before{content:"LAYER";display:block;font-weight:700;font-size:11px;letter-spacing:.8px;color:var(--navy);margin-bottom:3px}
+.lg-line{display:inline-block;width:16px;height:0;border-top:3px solid #555;vertical-align:3px;margin-right:6px}
+.lg-dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);vertical-align:-2px;margin-right:6px}
+.legend{background:#fff;border-radius:10px;box-shadow:var(--shadow);padding:9px 13px;max-width:255px;font-size:12px;max-height:calc(100vh - 600px);min-height:40px;overflow:auto}
+.legend summary{font-weight:700;cursor:pointer;font-size:12px;letter-spacing:.8px;color:var(--navy);text-transform:uppercase}
+.legend h4{margin:8px 0 3px;font-size:12px;color:var(--soft)}
+.legend .it{display:flex;align-items:center;gap:6px;margin:2px 0}
+.legend .it i{width:18px;height:13px;border-radius:2px;flex:none;border:1px solid rgba(0,0,0,.15)}
+.coords{background:rgba(255,255,255,.92);border-radius:6px;padding:2px 8px;font-size:11.5px;color:var(--soft);font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.leaflet-control-scale-line{border-color:var(--navy);color:var(--navy);background:rgba(255,255,255,.85)}
+.leaflet-control-measure{border-radius:10px!important;box-shadow:var(--shadow)!important}
+.leaflet-control-measure .leaflet-control-measure-toggle,.leaflet-control-measure .leaflet-control-measure-toggle:hover{width:36px!important;height:36px!important;background-color:#fff;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b2545' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 17L17 3l4 4L7 21z'/><path d='M7 13l2 2M10 10l2 2M13 7l2 2'/></svg>")!important;background-size:18px 18px!important;background-position:center!important;background-repeat:no-repeat!important}
+.leaflet-control-measure .leaflet-control-measure-interaction{font-size:12px}
+
+/* simbol & label */
+.rs-ico{position:relative}
+.rs-ico svg{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));transition:transform .12s}
+.rs-ico:hover svg{transform:scale(1.2)}
+.rs-ico .flag{position:absolute;right:-5px;top:-5px;width:14px;height:14px;border-radius:50%;font:800 10px/14px var(--font);text-align:center;color:#fff;border:1.5px solid #fff}
+.leaflet-tooltip.kec-label{background:none;border:0;box-shadow:none;padding:0;font-family:var(--serif);font-weight:700;font-size:12.5px;color:var(--navy);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff;pointer-events:none;letter-spacing:.3px}
+.leaflet-tooltip.kec-label::before,.leaflet-tooltip.rs-label::before{display:none}
+.leaflet-tooltip.rs-label{background:rgba(255,255,255,.92);border:0;box-shadow:0 1px 3px rgba(0,0,0,.2);padding:1px 6px;font-size:11px;font-weight:600;border-radius:4px;display:none}
+.z-rs .leaflet-tooltip.rs-label{display:block}
+.near-label{background:var(--warn)!important;color:#fff!important;border:0!important;font-weight:700}
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background-color:rgba(19,64,116,.25)!important}
+.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background-color:rgba(11,37,69,.9)!important;color:#fff;font-weight:700;box-shadow:0 0 0 2px var(--gold)}
+
+/* popup */
+.leaflet-popup-content-wrapper{border-radius:12px;box-shadow:0 6px 24px rgba(11,37,69,.25)}
+.leaflet-popup-content{margin:0;min-width:230px;max-width:310px}
+.pop h3{margin:0;padding:11px 14px 2px;font-family:var(--serif);font-size:15.5px;line-height:1.25;color:var(--navy)}
+.pop .sub{color:var(--soft);font-size:12px;padding:0 14px 8px;border-bottom:2px solid var(--gold)}
+.pop table{border-collapse:collapse;width:calc(100% - 28px);margin:8px 14px 10px;font-size:12.5px}
+.pop th{text-align:left;font-weight:600;color:var(--soft);padding:2px 10px 2px 0;vertical-align:top;white-space:nowrap}
+.pop td{padding:2px 0}
+.pop .warn,.pop .note{margin:0 14px 12px;padding:6px 8px;font-size:12px;border-radius:6px}
+.pop .warn{background:#fff4e6;border-left:3px solid var(--warn)}
+.pop .note{background:#f1f3f5;border-left:3px solid #868e96}
+.leaflet-popup-content > b:first-child,.leaflet-popup-content > :not(.pop){display:inline-block}
+.leaflet-popup-content:not(:has(.pop)){padding:10px 14px}
+
+#toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:8px;z-index:3000;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;border-left:4px solid var(--gold)}
+#toast.on{opacity:1}
+.near-mode #map{cursor:crosshair}
+.near-mode .leaflet-interactive{cursor:crosshair!important}
+
+/* ---------- HP ---------- */
+@media (max-width:760px){
+  :root{--panel-w:100%;--rail-w:100%}
+  .top{flex-wrap:wrap;padding:8px 10px;gap:8px}
+  .emblem{display:none}
+  .kicker{font-size:9.5px;letter-spacing:.8px}
+  .top h1{font-size:15.5px}
+  .search{flex:1 1 100%;min-width:0}
+  .identity{padding:5px 10px;font-size:11.5px;flex-direction:column}
+  .wrap{flex-direction:column}
+  .rail{order:3;width:100%;flex-direction:row;overflow-x:auto;padding:4px;gap:0;height:auto}
+  .rail button{flex:1 0 auto;min-width:62px;padding:6px 4px;font-size:10px}
+  .rail button svg{width:19px;height:19px}
+  .rail button.on{box-shadow:inset 0 3px 0 var(--gold)}
+  #map{order:1}
+  .panel{position:absolute;left:0;right:0;bottom:56px;top:auto;height:58%;border-right:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.18);transition:transform .25s;margin-left:0!important;z-index:1200}
+  body.panel-closed .panel{transform:translateY(calc(100% + 80px));visibility:hidden}
+  .wrap{overflow:hidden}
+  .panel-head{padding:8px 12px 6px 16px}
+  .legend{max-width:190px;max-height:40vh}
+  .leaflet-control-layers-expanded{max-height:45vh}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

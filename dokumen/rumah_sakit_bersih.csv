@@ -1,0 +1,31 @@
+﻿id,nama,jenis,jenis_g,milik,milik_g,kec,kel,jam24,telp,bpjs,status,catatan,no_asli,baris,kec_ok,kel_tabel,lat,lon
+RS-01,RSUD Kembangan,Umum,Umum,Pemerintah (Pemprov DKI Jakarta),Pemerintah,Kembangan,Meruya Utara,Ya,021-5870834,Tidak ada data,Lengkap,,1.0,2,True,Meruya Utara,-6.194436,106.736273
+RS-02,RS Pondok Indah – Puri Indah,Umum,Umum,Swasta,Swasta,Kembangan,Kembangan Selatan,Ya,021-25695200,Tidak ada data,Lengkap,,2.0,3,True,Kembangan Selatan,-6.185965,106.735395
+RS-03,Altius Hospital Puri,Umum,Umum,Swasta,Swasta,Kembangan,Meruya Utara,Tidak ada data,Tidak ada data,Tidak ada data,Lengkap,,,4,True,Meruya Utara,-6.192233,106.756163
+RS-04,Eka Hospital Puri Kembangan,Umum,Umum,Swasta,Swasta,Kembangan,Kembangan Selatan,Tidak ada data,Tidak ada data,Tidak ada data,Lengkap,,,5,True,Kembangan Selatan,-6.190636,106.740738
+RS-05,Siloam Hospitals Kebon Jeruk,Umum,Umum,Swasta,Swasta,Kebon Jeruk,Kebon Jeruk,Ya,1500-911,Tidak ada data,Lengkap,,3.0,6,True,Kebon Jeruk,-6.190665,106.763631
+RS-06,RS EMC Grha Kedoya,Umum,Umum,Swasta,Swasta,Kebon Jeruk,Kedoya Utara,Ya,0881-0807-79977,Tidak ada data,Lengkap,,6.0,7,True,Kedoya Utara,-6.168044,106.765065
+RS-07,RS Ukrida,Umum,Umum,Swasta,Swasta,Kebon Jeruk,Duri Kepa,Ya,1500-007,Tidak ada data,Lengkap,,4.0,8,True,Duri Kepa,-6.18516,106.781008
+RS-08,Eka Hospital Permata Hijau,Umum,Umum,Swasta,Swasta,Kebon Jeruk,Sukabumi Selatan,Tidak ada data,Tidak ada data,Tidak ada data,Lengkap,,,9,True,Sukabumi Selatan,-6.218091,106.777943
+RS-09,RS Anggrek Mas,Umum,Umum,Swasta,Swasta,Kebon Jeruk,Kelapa Dua,Ya,021-5305720,Tidak ada data,Lengkap,,5.0,10,True,Kelapa Dua,-6.202901,106.772699
+RS-10,Rumah Sakit Mata JEC @ Kedoya,Khusus (Mata),Khusus,Swasta,Swasta,Kebon Jeruk,Kedoya Selatan,Tidak ada data,Tidak ada data,Tidak ada data,Lengkap,,,11,True,Kedoya Selatan,-6.189319,106.761571
+RS-11,RS CENDANA,Umum,Umum,Swasta,Swasta,Kebon Jeruk,Kedoya Selatan,Tidak ada data,Tidak ada data,Tidak ada data,Lengkap,,,12,True,Kedoya Selatan,-6.187552,106.761445
+RS-12,RSAB Harapan Kita,Khusus (Ibu & Anak),Khusus,Pemerintah (Kemenkes),Pemerintah,Palmerah,Kota Bambu Utara,Ya,021-5668284,Tidak ada data,Lengkap,"Kelurahan dikoreksi dari ""Slipi"" (tabel asli) menjadi ""Kota Bambu Utara"" sesuai posisi koordinat.",21.0,13,True,Slipi,-6.184677,106.797839
+RS-13,RS Jantung dan Pembuluh Darah Harapan Kita,Khusus (Jantung),Khusus,Pemerintah (Kemenkes),Pemerintah,Palmerah,Kota Bambu Utara,Ya,1500-034,Tidak ada data,Lengkap,"Kelurahan dikoreksi dari ""Slipi"" (tabel asli) menjadi ""Kota Bambu Utara"" sesuai posisi koordinat.",20.0,14,True,Slipi,-6.185455,106.798203
+RS-14,RS Kanker Dharmais,Khusus (Kanker),Khusus,Pemerintah (Kemenkes),Pemerintah,Palmerah,Kota Bambu Selatan,Ya,150881,Tidak ada data,Lengkap,,22.0,15,True,Kota Bambu Selatan,-6.186583,106.798069
+RS-15,IHC Rumah Sakit PELNI,Umum,Umum,Pemerintah (BUMN),Pemerintah,Palmerah,Slipi,Ya,021-5306901,Tidak ada data,Lengkap,,8.0,16,True,Slipi,-6.192532,106.804547
+RS-16,Rumah Sakit Bhakti Mulia,Umum,Umum,Swasta,Swasta,Palmerah,Slipi,Ya,021-5481625,Tidak ada data,Lengkap,,7.0,17,True,Slipi,-6.199537,106.800428
+RS-17,RS TNI Patria (Patria IKKT),Umum,Umum,Pemerintah (TNI),Pemerintah,Palmerah,Palmerah,Ya,021-5308981,Menerima BPJS,Lengkap,,9.0,18,True,Palmerah,-6.197017,106.792533
+RS-18,Rumah Sakit Royal Taruma,Umum,Umum,Swasta,Swasta,Grogol Petamburan,Tanjung Duren Utara,Ya,021-56958338,Tidak ada data,Lengkap,,10.0,19,True,Tanjung Duren Utara,-6.166324,106.785362
+RS-19,Rumah Sakit Sumber Waras,Umum,Umum,Swasta,Swasta,Grogol Petamburan,Tomang,Ya,021-5682011,Tidak ada data,Lengkap,,11.0,20,True,Tomang,-6.168475,106.797556
+RS-20,RS. Gigi & Mulut FKG Trisakti,Khusus (Gigi & Mulut),Khusus,Swasta,Swasta,Grogol Petamburan,Tomang,Tidak,(021) 5672731,Tidak tercantum,Lengkap,,,21,True,Tomang,-6.166535,106.796909
+RS-21,RS Soeharto Heerdjan,Khusus (Jiwa),Khusus,Pemerintah (Kemenkes),Pemerintah,Grogol Petamburan,Jelambar,Ya,(021) 5682841,Menerima BPJS,Lengkap,,,22,True,Jelambar,-6.162731,106.788867
+RS-22,RSUD Tamansari,Umum,Umum,Pemerintah (Pemprov DKI Jakarta),Pemerintah,Taman Sari,Mangga Besar,Ya,021-38269172,Tidak ada data,Lengkap,,12.0,23,True,Mangga Besar,-6.143772,106.819286
+RS-23,Rumah Sakit Manuela,Umum,Umum,Swasta,Swasta,Taman Sari,Taman Sari,Tidak terkonfirmasi,(021) 6283118,Tidak tercantum,Lengkap,,,24,True,Taman Sari,-6.150178,106.825922
+RS-24,RSUD Cengkareng,Umum,Umum,Pemerintah (Pemprov DKI Jakarta),Pemerintah,Cengkareng,Cengkareng Timur,Ya,021-54372874,Tidak ada data,Lengkap,,13.0,25,True,Cengkareng Timur,-6.142785,106.734785
+RS-25,RS Cinta Kasih Tzu Chi Cengkareng,Umum,Umum,Swasta,Swasta,Cengkareng,Cengkareng Timur,Ya,(021) 55963680,Menerima BPJS,Lengkap,,14.0,26,True,Cengkareng Timur,-6.131719,106.737141
+RS-26,RSUD Kalideres,Umum,Umum,Pemerintah (Pemprov DKI Jakarta),Pemerintah,Kalideres,Kalideres,Ya,021-22306463,Tidak ada data,Lengkap,,16.0,27,True,Kalideres,-6.145733,106.708333
+RS-27,Mitra Keluarga Kalideres,Umum,Umum,Swasta,Swasta,Kalideres,Kalideres,Tidak terkonfirmasi,1 500 247,Menerima BPJS,Lengkap,,,28,True,Kalideres,-6.149275,106.702231
+RS-28,Hermina Hospital Daan Mogot,Umum,Umum,Swasta,Swasta,Kalideres,Kalideres,Ya,1500-488,Tidak ada data,Lengkap,,17.0,29,True,Kalideres,-6.152798,106.712348
+RS-29,Radjak Hospital Cengkareng,Umum,Umum,Swasta,Swasta,Kalideres,Kalideres,Ya,021-54343801,Tidak ada data,Perlu dicek,"Baris ganda di tabel asli (No 18 & 19, selisih ~14 m) digabung. Baris yang dibuang mencantumkan ☎ 1500-247 (sama dengan nomor Mitra Keluarga). Nama memuat ""Cengkareng"", tetapi koordinat berada di Kec. Kalideres.",19.0,30,True,Kalideres,-6.158673,106.696436
+RS-30,Ciputra Hospital CitraGarden City,Umum,Umum,Swasta,Swasta,Kalideres,Pegadungan,Ya,(021) 22557888,Menerima BPJS,Lengkap,,,32,True,Pegadungan,-6.123214,106.704983

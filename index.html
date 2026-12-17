@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WebGIS Aksesibilitas Rumah Sakit dan Kepadatan Penduduk Jakarta Barat 2025</title>
+<meta name="description" content="WebGIS sebaran rumah sakit, kepadatan penduduk (BPS 2025), dan jangkauan rumah sakit per kecamatan di Kota Jakarta Barat. Dibuat oleh Olivia Nada (NPM 2306208930) untuk Tugas Pengganti UAS.">
+<meta name="author" content="Olivia Nada">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 28 28%27%3E%3Ccircle cx=%2714%27 cy=%2714%27 r=%2713%27 fill=%27%230f5f8c%27/%3E%3Cpath d=%27M14 7v14M7 14h14%27 stroke=%27white%27 stroke-width=%274%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/leaflet.css">
+<link rel="stylesheet" href="css/leaflet-measure.css">
+<link rel="stylesheet" href="css/MarkerCluster.css">
+<link rel="stylesheet" href="css/MarkerCluster.Default.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <button id="btnPanel" class="icon-btn" aria-controls="panel" aria-expanded="true" title="Buka/tutup panel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="emblem" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3c-5.5 0-10 4.3-10 9.7C6 20 16 29 16 29s10-9 10-16.3C26 7.3 21.5 3 16 3z" fill="#fff" fill-opacity=".14" stroke="#e9c46a" stroke-width="1.6"/><path d="M16 8v10M11 13h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="titles">
+      <p class="kicker">Sistem Informasi Geografis · Kota Administrasi Jakarta Barat</p>
+      <h1>Aksesibilitas Rumah Sakit &amp; Kepadatan Penduduk Jakarta Barat 2025</h1>
+    </div>
+  </div>
+  <div class="search">
+    <label for="q" class="sr">Cari rumah sakit atau kecamatan</label>
+    <input id="q" type="search" list="q-list" placeholder="Cari rumah sakit / kecamatan…" autocomplete="off">
+    <datalist id="q-list"></datalist>
+  </div>
+</header>
+<div class="identity" role="note">
+  <span class="ident">Dibuat oleh <b>Olivia Nada</b> | NPM <b>2306208930</b> | untuk memenuhi Tugas Pengganti UAS</span>
+  <span class="dosen">Dosen: Iqbal Putut Ash Shidiq, S.Si., M.Sc. dan Satria Indratmoko, M.Sc.</span>
+</div>
+
+<main class="wrap">
+  <nav class="tabs rail" role="tablist" aria-label="Menu"><button role="tab" data-tab="t-ringkas" class="on" title="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Beranda</span></button><button role="tab" data-tab="t-stat" title="Statistik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistik</span></button><button role="tab" data-tab="t-filter" title="Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span>Filter</span></button><button role="tab" data-tab="t-spasial" title="Analisis Spasial"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="10" r="6"/><circle cx="15" cy="14" r="6"/></svg><span>Analisis Spasial</span></button><button role="tab" data-tab="t-analisis" title="Aksesibilitas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Aksesibilitas</span></button><button role="tab" data-tab="t-data" title="Data RS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg><span>Data RS</span></button><button role="tab" data-tab="t-tentang" title="Tentang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Tentang</span></button></nav>
+  <aside id="panel" class="panel" aria-label="Panel informasi">
+    <div class="panel-head"><h2 id="panelTitle">Beranda</h2><button id="btnClose" class="close" title="Tutup panel" aria-label="Tutup panel">&times;</button></div>
+<section id="t-ringkas" class="tab on">
+      <div class="abstract">
+        <h2>Abstrak</h2>
+        <p><b>Tujuan.</b> Peta ini menunjukkan sebaran rumah sakit di Kota Jakarta Barat terhadap kepadatan penduduk tiap kecamatan, untuk melihat kecamatan mana yang padat penduduk tetapi memiliki sedikit rumah sakit atau berada jauh dari rumah sakit.</p>
+        <p><b>Data.</b> Jumlah penduduk 2025 per kecamatan dari BPS Kota Jakarta Barat, batas administrasi kecamatan, jaringan jalan RBI 1:25.000, dan daftar 30 rumah sakit beserta koordinatnya.</p>
+        <p><b>Manfaat.</b> Pengguna dapat membandingkan rasio rumah sakit per 100.000 penduduk, mencari rumah sakit terdekat dari suatu lokasi, dan memperkirakan penduduk di luar jangkauan 1, 2, dan 3 km sebagai bahan awal perencanaan fasilitas kesehatan.</p>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <p class="muted small">Klik kecamatan atau rumah sakit di peta untuk melihat rinciannya.</p>
+    </section>
+
+    <section id="t-stat" class="tab">
+      <h2>Statistik per kecamatan</h2>
+      <label class="field">Grafik batang:
+        <select id="metric">
+          <option value="kepadatan">Kepadatan penduduk (jiwa/km²)</option>
+          <option value="rs_per100k">Rumah sakit per 100.000 penduduk</option>
+          <option value="rs">Jumlah rumah sakit</option>
+          <option value="penduduk">Jumlah penduduk (jiwa)</option>
+          <option value="luar1_pct">% penduduk di luar 1 km</option>
+          <option value="luar2_pct">% penduduk di luar 2 km</option>
+          <option value="luar3_pct">% penduduk di luar 3 km</option>
+        </select>
+      </label>
+      <div id="chart" class="chart" role="img" aria-label="Grafik batang per kecamatan"></div>
+      <div class="tbl-wrap"><table class="tbl" id="statTable"></table></div>
+      <p class="muted small">Kepadatan dihitung dari jumlah penduduk BPS 2025 dibagi luas geometri batas kecamatan (proyeksi UTM 48S).</p>
+    </section>
+
+    <section id="t-filter" class="tab">
+      <h2>Filter rumah sakit</h2>
+      <p class="muted small" id="filterCount"></p>
+      <fieldset><legend>Jenis</legend><div id="fJenis" class="checks"></div></fieldset>
+      <fieldset><legend>Kepemilikan</legend><div id="fMilik" class="checks"></div></fieldset>
+      <fieldset><legend>Kecamatan</legend><div id="fKec" class="checks"></div></fieldset>
+      <div class="row-btns"><button id="fAll" class="btn ghost">Pilih semua</button><button id="fNone" class="btn ghost">Kosongkan</button></div>
+      <p class="muted small">Filter memengaruhi titik di peta dan pencarian RS terdekat. Buffer dan statistik tetap memakai seluruh 30 rumah sakit.</p>
+    </section>
+
+
+    <section id="t-spasial" class="tab">
+      <p class="small lead">Alat geoprosesing yang berjalan langsung di peramban (Turf.js). Hasil tampil di layer <b>Hasil analisis spasial</b> dan bisa diunduh sebagai GeoJSON.</p>
+      <details class="tool" open><summary><span class="ti">1</span>Buffer <small>zona jangkauan</small></summary>
+        <label class="field">Sumber<select id="bfSrc"><option value="all">Semua RS yang tampil (ikut filter)</option><option value="one">Satu rumah sakit</option><option value="click">Titik yang diklik di peta</option></select></label>
+        <label class="field" id="bfRSWrap" hidden>Rumah sakit<select id="bfRS"></select></label>
+        <label class="field">Jarak (km)<input id="bfKm" type="number" min="0.1" max="20" step="0.1" value="1.5"></label>
+        <button id="bfRun" class="btn">Jalankan buffer</button>
+      </details>
+      <details class="tool"><summary><span class="ti">2</span>Clip <small>potong layer dengan batas</small></summary>
+        <label class="field">Layer masukan<select id="clIn"><option value="jalan">Jaringan jalan (garis)</option><option value="rs">Rumah sakit (titik)</option><option value="buffer">Hasil buffer terakhir (poligon)</option></select></label>
+        <label class="field">Batas pemotong<select id="clMask"><option value="kec">Batas kecamatan</option><option value="buffer">Hasil buffer terakhir</option></select></label>
+        <label class="field" id="clKecWrap">Kecamatan<select id="clKec"></select></label>
+        <button id="clRun" class="btn">Jalankan clip</button>
+      </details>
+      <details class="tool"><summary><span class="ti">3</span>Overlay <small>kecamatan × buffer RS</small></summary>
+        <label class="field">Operasi<select id="ovOp"><option value="intersect">Intersect – wilayah terjangkau</option><option value="difference">Difference – wilayah tidak terjangkau</option></select></label>
+        <label class="field">Jarak dari RS (km)<input id="ovKm" type="number" min="0.1" max="20" step="0.1" value="2"></label>
+        <button id="ovRun" class="btn">Jalankan overlay</button>
+      </details>
+      <details class="tool"><summary><span class="ti">4</span>Query atribut <small>seleksi berdasarkan nilai</small></summary>
+        <label class="field">Layer<select id="qLayer"><option value="rs">Rumah sakit</option><option value="kec">Kecamatan</option></select></label>
+        <label class="field">Field<select id="qField"></select></label>
+        <div class="field-row"><label class="field op">Operator<select id="qOp"></select></label>
+        <label class="field grow">Nilai<input id="qVal" list="qValList" autocomplete="off"><datalist id="qValList"></datalist></label></div>
+        <button id="qRun" class="btn">Jalankan query</button>
+      </details>
+      <details class="tool"><summary><span class="ti">5</span>Select by location <small>seleksi spasial</small></summary>
+        <label class="field">Metode<select id="slMode"><option value="kec">RS di dalam kecamatan</option><option value="radius">RS dalam radius dari titik klik</option></select></label>
+        <label class="field" id="slKecWrap">Kecamatan<select id="slKec"></select></label>
+        <label class="field" id="slKmWrap" hidden>Radius (km)<input id="slKm" type="number" min="0.1" max="20" step="0.1" value="2"></label>
+        <button id="slRun" class="btn">Jalankan seleksi</button>
+      </details>
+      <div class="row-btns"><button id="anDownload" class="btn ghost" disabled>Unduh hasil (GeoJSON)</button><button id="anClear" class="btn ghost">Hapus hasil</button></div>
+      <div id="anOut" class="an-out" aria-live="polite"></div>
+    </section>
+    <section id="t-analisis" class="tab">
+      <h2>Rumah sakit terdekat</h2>
+      <p class="small">Aktifkan mode, lalu klik sembarang titik di peta. Jarak dihitung sebagai <b>garis lurus</b> (haversine) ke rumah sakit yang sedang tampil.</p>
+      <button id="btnNear" class="btn" aria-pressed="false">Aktifkan mode RS terdekat</button>
+      <div id="nearOut" class="near-out"></div>
+      <h2>Buffer jangkauan</h2>
+      <div class="checks" id="bufChecks"></div>
+      <h2>Perkiraan penduduk di luar jangkauan</h2>
+      <div class="tbl-wrap"><table class="tbl" id="covTable"></table></div>
+      <p class="muted small">Asumsi: penduduk tersebar merata di dalam kecamatan, sehingga penduduk di luar buffer = penduduk kecamatan × (luas kecamatan di luar buffer ÷ luas kecamatan). Lihat panel Tentang untuk keterbatasannya.</p>
+    </section>
+
+    <section id="t-data" class="tab">
+      <h2>Data rumah sakit (setelah dibersihkan)</h2>
+      <p class="small"><span class="badge b-cek">!</span> perlu dicek. Kelurahan diisi sesuai posisi koordinat. Klik baris untuk menuju lokasi.</p>
+      <div class="tbl-wrap"><table class="tbl click" id="rsTable"></table></div>
+    </section>
+
+    <section id="t-tentang" class="tab about">
+      <h2>Tentang peta ini</h2>
+      <h3>Identitas</h3>
+      <p>Dibuat oleh Olivia Nada | NPM 2306208930 | untuk memenuhi Tugas Pengganti UAS.<br>Dosen: Iqbal Putut Ash Shidiq, S.Si., M.Sc. dan Satria Indratmoko, M.Sc.</p>
+      <h3>Sumber data</h3>
+      <ul>
+        <li><b>Penduduk:</b> BPS Kota Jakarta Barat, <i>Kota Jakarta Barat Dalam Angka 2026</i>, Tabel 3.1.1. Data kondisi tahun <b>2025</b>, satuan jiwa, 8 kecamatan.</li>
+        <li><b>Batas kecamatan:</b> berkas <i>Batas_Adm_JakBar_Kec</i> (8 poligon, WGS 84).</li>
+        <li><b>Jaringan jalan:</b> RBI 1:25.000 Provinsi DKI Jakarta (atribut METADATA "RBI25000PROVINSIDKIJAKARTA"), diekspor dari QGIS.</li>
+        <li><b>Rumah sakit:</b> tabel <i>RumahSakit_JakartaBarat.xlsx</i> (nama, jenis, kepemilikan, koordinat, info layanan). <span class="todo">[ISI: sumber asal data rumah sakit dan tanggal akses]</span></li>
+        <li><b>Peta dasar:</b> OpenStreetMap, CARTO, Esri World Imagery.</li>
+        <li><b>Pustaka:</b> Leaflet 1.9.4, Leaflet.markercluster, leaflet-measure, Turf.js 7.</li>
+      </ul>
+      <h3>Metode</h3>
+      <ul>
+        <li><b>Luas:</b> dihitung dari geometri batas kecamatan setelah diproyeksikan ke UTM zona 48S (EPSG:32748), dalam km².</li>
+        <li><b>Kepadatan:</b> jumlah penduduk 2025 ÷ luas geometri (jiwa/km²).</li>
+        <li><b>Rasio RS:</b> jumlah rumah sakit dalam kecamatan ÷ penduduk × 100.000. Kecamatan dan kelurahan rumah sakit ditentukan dengan uji titik-dalam-poligon (kecamatan semuanya cocok dengan tabel; kelurahan dikoreksi untuk 2 RS).</li>
+        <li><b>RS terdekat:</b> jarak garis lurus (rumus haversine, jari-jari bumi 6.371 km) dari titik yang diklik ke setiap rumah sakit yang tampil; diambil tiga terdekat. Bukan jarak tempuh lewat jalan.</li>
+        <li><b>Buffer:</b> lingkaran 1, 2, dan 3 km di sekitar setiap rumah sakit dibuat di UTM 48S lalu digabung (dissolve).</li>
+        <li><b>Penduduk di luar jangkauan:</b> proporsi luas kecamatan di luar buffer dikalikan jumlah penduduk kecamatan.</li>
+        <li><b>Analisis Spasial (Turf.js):</b> buffer geodesik (lingkaran 64 sisi, digabung/dissolve), clip garis per verteks, overlay intersect/difference poligon, query atribut, dan select by location (point-in-polygon). Luas dihitung geodesik.</li>
+      </ul>
+      <h3>Klasifikasi</h3>
+      <p>Kepadatan dibagi menjadi 4 kelas dengan <b>natural breaks (Jenks)</b> pada 8 nilai kecamatan (<span id="gvf"></span>). Jenks dipilih karena jumlah kecamatan hanya 8 dan sebarannya timpang (Tambora jauh lebih padat), sehingga quantile akan memisahkan kecamatan yang nilainya mirip.</p>
+      <h3>Asumsi dan keterbatasan</h3>
+      <ul>
+        <li>Penduduk dianggap tersebar merata di dalam kecamatan. Kenyataannya penduduk terkumpul di permukiman, sehingga angka di luar jangkauan hanya perkiraan kasar.</li>
+        <li>Jarak garis lurus lebih pendek daripada jarak tempuh sebenarnya (sungai, tol, rel, dan jalan satu arah tidak diperhitungkan).</li>
+        <li>Hanya rumah sakit di dalam Jakarta Barat yang dihitung. Rumah sakit di kota tetangga (Tangerang, Jakarta Pusat, Utara, Selatan) tidak dimasukkan, sehingga kecamatan di tepi wilayah bisa tampak lebih jauh dari rumah sakit daripada kenyataannya.</li>
+        <li>Puskesmas, klinik, dan kapasitas tempat tidur tidak dimasukkan; setiap rumah sakit dihitung bernilai sama.</li>
+        <li>Daftar rumah sakit belum tentu lengkap. Kecamatan Tambora tidak memiliki rumah sakit dalam tabel sumber.</li>
+        <li>Garis jalan disederhanakan (toleransi ±1 m, koordinat 5 desimal) agar cepat dimuat; perubahan panjang total jalan −0,02%.</li>
+        <li>Kelurahan setiap RS ditentukan dari posisi koordinat terhadap batas kelurahan; dua RS (RSAB Harapan Kita dan RS Jantung Harapan Kita) dikoreksi dari Slipi menjadi Kota Bambu Utara. Satu RS masih ditandai <i>perlu dicek</i> (lihat tab Data RS). Kolom info layanan (jam, telepon, BPJS) bersifat opsional.</li>
+      </ul>
+    </section>
+  </aside>
+  <div id="map" aria-label="Peta"></div>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/leaflet.js"></script>
+<script src="js/leaflet-measure.js"></script>
+<script src="js/leaflet.markercluster.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/Kecamatan_JakBar.js"></script>
+<script src="data/JaringanJalan_JakBar.js"></script>
+<script src="data/Buffer_RS.js"></script>
+<script src="data/RumahSakit_JakBar.js"></script>
+<script src="js/turf.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/analysis.js"></script>
+</body>
+</html>
